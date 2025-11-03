@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Duplicate Transactions</title>
+</head>
+<body>
+    <h2>⚠️ Duplicate Transactions Found</h2>
+    <p>The following entries already exist:</p>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Description</th>
+            <th>Existing Amount</th>
+            <th>New Amount</th>
+            <th>Type</th>
+        </tr>
+        {% for d in duplicates %}
+        <tr>
+            <td>{{ d.description }}</td>
+            <td>{{ d.existing_amount }}</td>
+            <td>{{ d.amount }}</td>
+            <td>{{ d.type }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form action="{{ url_for('main.resolve_duplicates') }}" method="POST" style="margin-top:20px;">
+        <button type="submit" name="choice" value="sum">➕ Sum Duplicate Amounts</button>
+        <button type="submit" name="choice" value="skip">🚫 Skip Duplicates</button>
+    </form>
+</body>
+</html>

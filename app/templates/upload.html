@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-center mb-4">📤 Upload Transactions</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data" class="border p-4 bg-white shadow-sm rounded">
+  <div class="mb-3">
+    <label for="file" class="form-label">Select Excel/CSV File</label>
+    <input type="file" name="file" class="form-control" accept=".xlsx,.xls,.csv" required>
+    <div class="form-text">
+      Expected columns: <strong>description</strong>, <strong>amount</strong>, <strong>type</strong>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">Upload</button>
+</form>
+
+<div class="text-center mt-4">
+  <a href="{{ url_for('main.index') }}" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+{% endblock %}
